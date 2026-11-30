@@ -3,6 +3,7 @@ package org.example.carauction.CarOffer;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.example.carauction.CarOffer.Model.CarOffer;
+import org.example.carauction.CarOffer.Model.CarOfferDto;
 import org.example.carauction.CarOffer.Model.CreateCarOfferCommand;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,18 +18,17 @@ import java.util.List;
 @RequestMapping("/api/v1/offers")
 public class CarOfferController {
 
-    CarOfferRepository carOfferRepository;
+    CarOfferService carOfferService;
 
     @GetMapping
-    public List<CarOffer> getAll() {
-        return carOfferRepository.findAll();
+    public List<CarOfferDto> getAll() {
+        return carOfferService.getAll();
     }
 
     @PostMapping
     public CarOffer create(@RequestBody CreateCarOfferCommand command) {
-        if (command == null) {
-            throw new IllegalArgumentException("Car Offer create command cannot be null");
-        }
+        return carOfferService.create(command);
+
     }
 
 }
