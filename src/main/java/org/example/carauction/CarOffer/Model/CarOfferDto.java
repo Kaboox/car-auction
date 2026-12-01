@@ -29,6 +29,7 @@ public record CarOfferDto(
                 .title(carOffer.getTitle())
                 .vin(carOffer.getVin())
                 .productionYear(carOffer.getProductionYear())
+                .mileage(carOffer.getMileage())
                 .price(carOffer.getPrice())
                 .engine(carOffer.getEngine())
                 .accidentFree(carOffer.getAccidentFree())

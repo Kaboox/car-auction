@@ -1,14 +1,14 @@
 package org.example.carauction.CarOffer;
 
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
-import org.example.carauction.CarOffer.Model.CarOffer;
 import org.example.carauction.CarOffer.Model.CarOfferDto;
 import org.example.carauction.CarOffer.Model.CreateCarOfferCommand;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -18,7 +18,7 @@ import java.util.List;
 @RequestMapping("/api/v1/offers")
 public class CarOfferController {
 
-    CarOfferService carOfferService;
+    private final CarOfferService carOfferService;
 
     @GetMapping
     public List<CarOfferDto> getAll() {
@@ -26,7 +26,8 @@ public class CarOfferController {
     }
 
     @PostMapping
-    public CarOffer create(@RequestBody CreateCarOfferCommand command) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public CarOfferDto create(@RequestBody CreateCarOfferCommand command) {
         return carOfferService.create(command);
 
     }

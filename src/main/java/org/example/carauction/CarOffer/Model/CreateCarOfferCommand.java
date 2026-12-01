@@ -14,4 +14,15 @@ public record CreateCarOfferCommand(
         Long carModelId
 
 ) {
+    public CarOffer toEntity() {
+        return CarOffer.builder()
+                .title(title)
+                .vin(vin)
+                .productionYear(productionYear)
+                .mileage(mileage)
+                .price(price)
+                .engine(engine)
+                .accidentFree(accidentFree)
+                .build();
+    }
 }
