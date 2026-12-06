@@ -1,5 +1,6 @@
 package org.example.carauction.CarOffer;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.carauction.CarOffer.Model.CarOfferDto;
 import org.example.carauction.CarOffer.Model.CreateCarOfferCommand;
@@ -27,7 +28,7 @@ public class CarOfferController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CarOfferDto create(@RequestBody CreateCarOfferCommand command) {
+    public CarOfferDto create(@RequestBody @Valid CreateCarOfferCommand command) {
         return carOfferService.create(command);
 
     }

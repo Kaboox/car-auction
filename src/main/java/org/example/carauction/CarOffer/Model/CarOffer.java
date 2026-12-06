@@ -18,6 +18,7 @@ import lombok.Setter;
 import org.example.carauction.CarModel.Model.CarModel;
 import org.example.carauction.Engine.Model.Engine;
 import org.example.carauction.common.Status;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -56,10 +57,12 @@ public class CarOffer {
     @Column(name = "accident_free")
     private Boolean accidentFree;
 
+    @Builder.Default
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
-    private Status status;
+    private Status status = Status.ACTIVE;
 
+    @CreationTimestamp
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 

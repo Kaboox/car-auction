@@ -25,15 +25,6 @@ public class BrandService {
         if (createBrandCommand == null) {
             throw new IllegalArgumentException("Cannot pass null brand");
         }
-
-        if (createBrandCommand.name() == null || createBrandCommand.name().isBlank()) {
-            throw new IllegalArgumentException("Brand name cannot be null or empty");
-        }
-
-        if (createBrandCommand.countryOfOrigin()== null || createBrandCommand.countryOfOrigin().isBlank()) {
-            throw new IllegalArgumentException("Brand country of origin cannot be null or empty");
-        }
-
         if (brandRepository.existsByNameIgnoreCase(createBrandCommand.name().trim())) {
             throw new ResourceAlreadyExistsException("Brand: " + createBrandCommand.name() + " already exists in db");
         }
