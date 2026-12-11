@@ -1,5 +1,6 @@
 package org.example.carauction.Brand;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.carauction.Brand.Model.BrandDto;
 import org.example.carauction.Brand.Model.CreateBrandCommand;
@@ -27,7 +28,7 @@ public class BrandController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BrandDto create(@RequestBody CreateBrandCommand createBrandCommand) {
+    public BrandDto create(@RequestBody @Valid CreateBrandCommand createBrandCommand) {
        return brandService.create(createBrandCommand);
 
     }

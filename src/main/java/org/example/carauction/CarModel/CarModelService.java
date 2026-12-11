@@ -30,14 +30,6 @@ public class CarModelService {
             throw new IllegalArgumentException("Car model cannot be null");
         }
 
-        if (command.name() == null || command.name().isBlank()) {
-            throw new IllegalArgumentException("Car model name cannot be null or empty");
-        }
-
-        if (command.segment() == null) {
-            throw new IllegalArgumentException("Car model segment cannot be null");
-        }
-
         Brand brand = brandRepository.findById(command.brandId())
                 .orElseThrow(() -> new ResourceNotFoundException("Brand not found"));
 
