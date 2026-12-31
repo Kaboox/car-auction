@@ -8,16 +8,14 @@ import org.example.carauction.common.Segment;
 
 @Builder
 public record CreateCarModelCommand(
-        @NotNull(message = "NULL_VALUE")
+
         @NotBlank(message = "BLANK_VALUE")
         String name,
 
         @NotNull(message = "NULL_VALUE")
-        @NotBlank(message = "BLANK_VALUE")
         Segment segment,
 
         @NotNull(message = "NULL_VALUE")
-        @NotBlank(message = "BLANK_VALUE")
         @Positive(message = "VALUE_NOT_POSITIVE")
         Long brandId
 ) {

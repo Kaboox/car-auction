@@ -13,6 +13,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.carauction.CarModel.Model.CarModel;
+import org.hibernate.annotations.BatchSize;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 import java.util.Set;
 
@@ -36,5 +39,6 @@ public class Brand {
     private String countryOfOrigin;
 
     @OneToMany(mappedBy = "brand")
+//    @BatchSize(size = 5)
     private Set<CarModel> carModels;
 }
