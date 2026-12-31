@@ -3,6 +3,7 @@ package org.example.carauction.Brand;
 import lombok.RequiredArgsConstructor;
 import org.example.carauction.Brand.Model.Brand;
 import org.example.carauction.Brand.Model.BrandDto;
+import org.example.carauction.Brand.Model.BrandSummaryDto;
 import org.example.carauction.Brand.Model.CreateBrandCommand;
 import org.example.carauction.Brand.Model.UpdateBrandCommand;
 import org.example.carauction.common.exception.AuctionException;
@@ -18,15 +19,22 @@ public class BrandService {
     private final BrandRepository brandRepository;
 
     @Transactional(readOnly = true)
-    public List<BrandDto> getAll() {
+    public List<BrandSummaryDto> getAll() {
         return brandRepository.findAll()
                 .stream()
-                .map(BrandDto::fromEntity)
+                .map(BrandSummaryDto::fromEntity)
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public BrandDto getBrand(Long id) {
+        return brandRepository.findById(id)
+                .map(BrandDto::fromEntity)
+                .orElseThrow(() -> new AuctionException(""));
+    }
+
     @Transactional
-    public BrandDto create(CreateBrandCommand createBrandCommand) {
+    public BrandSummaryDto create(CreateBrandCommand createBrandCommand) {
         if (createBrandCommand == null) {
             throw new IllegalArgumentException("Cannot pass null brand");
         }
@@ -36,11 +44,11 @@ public class BrandService {
 
         Brand brandToSave = createBrandCommand.toEntity();
 
-        return BrandDto.fromEntity(brandRepository.save(brandToSave));
+        return BrandSummaryDto.fromEntity(brandRepository.save(brandToSave));
     }
 
     @Transactional
-    public BrandDto update(long id, UpdateBrandCommand updateBrandCommand) {
+    public BrandSummaryDto update(long id, UpdateBrandCommand updateBrandCommand) {
         if (updateBrandCommand == null) {
             throw new IllegalArgumentException("Cannot pass null brand");
         }
@@ -54,7 +62,7 @@ public class BrandService {
                 .version(updateBrandCommand.version())
                 .build();
 
-        return BrandDto.fromEntity(brandRepository.save(brandToSave));
+        return BrandSummaryDto.fromEntity(brandRepository.save(brandToSave));
 
     }
 }

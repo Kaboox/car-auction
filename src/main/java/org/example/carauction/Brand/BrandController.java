@@ -3,6 +3,7 @@ package org.example.carauction.Brand;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.carauction.Brand.Model.BrandDto;
+import org.example.carauction.Brand.Model.BrandSummaryDto;
 import org.example.carauction.Brand.Model.CreateBrandCommand;
 import org.example.carauction.Brand.Model.UpdateBrandCommand;
 import org.springframework.http.HttpStatus;
@@ -26,17 +27,22 @@ public class BrandController {
     private final BrandService brandService;
 
     @GetMapping
-    public ResponseEntity<List<BrandDto>> getBrands() {
+    public ResponseEntity<List<BrandSummaryDto>> getBrands() {
         return new ResponseEntity<>(brandService.getAll(), HttpStatus.OK);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<BrandDto> getBrand(@PathVariable long id) {
+        return new ResponseEntity<>(brandService.getBrand(id), HttpStatus.OK);
+    }
+
     @PostMapping
-    public ResponseEntity<BrandDto> create(@RequestBody @Valid CreateBrandCommand createBrandCommand) {
+    public ResponseEntity<BrandSummaryDto> create(@RequestBody @Valid CreateBrandCommand createBrandCommand) {
        return new ResponseEntity<>(brandService.create(createBrandCommand), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BrandDto> update(@PathVariable long id, @RequestBody @Valid UpdateBrandCommand updateBrandCommand) {
+    public ResponseEntity<BrandSummaryDto> update(@PathVariable long id, @RequestBody @Valid UpdateBrandCommand updateBrandCommand) {
         return new ResponseEntity<>(brandService.update(id, updateBrandCommand), HttpStatus.OK);
     }
 }
