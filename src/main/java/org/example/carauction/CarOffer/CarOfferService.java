@@ -8,6 +8,7 @@ import org.example.carauction.CarOffer.Model.CarOffer;
 import org.example.carauction.CarOffer.Model.CarOfferDto;
 import org.example.carauction.CarOffer.Model.CreateCarOfferCommand;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Year;
@@ -20,6 +21,7 @@ public class CarOfferService {
     private final CarOfferRepository carOfferRepository;
     private final CarModelRepository carModelRepository;
 
+    @Transactional(readOnly = true)
     public List<CarOfferDto> getAll() {
         return carOfferRepository.findAll()
                 .stream()
@@ -27,6 +29,7 @@ public class CarOfferService {
                 .toList();
     }
 
+    @Transactional
     public CarOfferDto create(CreateCarOfferCommand command) {
         if (command == null) {
             throw new IllegalArgumentException("Create Car offer command cannot be null");

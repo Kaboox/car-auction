@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -41,4 +42,7 @@ public class Brand {
     @OneToMany(mappedBy = "brand")
 //    @BatchSize(size = 5)
     private Set<CarModel> carModels;
+
+    @Version
+    private long version;
 }
