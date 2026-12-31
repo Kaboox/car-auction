@@ -12,7 +12,8 @@ public record BrandDto(
         Long id,
         String name,
         String countryOfOrigin,
-        Set<CarModelDto> carModels
+        Set<CarModelDto> carModels,
+        long version
 ) {
     public static BrandDto fromEntity(Brand brand) {
         Set<CarModelDto> dtos = brand.getCarModels() == null ? Set.of() :
@@ -26,6 +27,7 @@ public record BrandDto(
                 .name(brand.getName())
                 .countryOfOrigin(brand.getCountryOfOrigin())
                 .carModels(dtos)
+                .version(brand.getVersion())
                 .build();
     }
 }
