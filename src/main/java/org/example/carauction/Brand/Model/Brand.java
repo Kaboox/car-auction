@@ -44,5 +44,5 @@ public class Brand {
     private Set<CarModel> carModels;
 
     @Version
-    private long version;
+    private Long version;
 }

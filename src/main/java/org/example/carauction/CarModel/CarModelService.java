@@ -7,8 +7,6 @@ import org.example.carauction.CarModel.Model.CarModel;
 import org.example.carauction.CarModel.Model.CarModelDto;
 import org.example.carauction.CarModel.Model.CreateCarModelCommand;
 import org.example.carauction.CarModel.Model.UpdateCarModelCommand;
-import org.example.carauction.common.exception.AuctionException;
-import org.example.carauction.common.exception.ResourceAlreadyExistsException;
 import org.example.carauction.common.exception.ResourceNotFoundException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
@@ -34,15 +32,11 @@ public class CarModelService {
     public CarModelDto getCarModel(Long id) {
         return carModelRepository.findById(id)
                 .map(CarModelDto::fromEntity)
-                .orElseThrow(() -> new AuctionException("Car model with id: " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Car model with id: " + id + " not found"));
     }
 
     @Transactional
     public CarModelDto create(CreateCarModelCommand command) {
-        if (command == null) {
-            throw new IllegalArgumentException("Car model cannot be null");
-        }
-
         Brand brand = brandRepository.findById(command.brandId())
                 .orElseThrow(() -> new ResourceNotFoundException("Brand not found"));
 
@@ -55,10 +49,6 @@ public class CarModelService {
 
     @Transactional
     public CarModelDto update(Long id, UpdateCarModelCommand updateCarModelCommand) {
-        if (updateCarModelCommand == null) {
-            throw new IllegalArgumentException("Car model update command cannot be null");
-        }
-
         CarModel carModel = carModelRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Car model: " + id + " not found in db"));
 
@@ -69,6 +59,7 @@ public class CarModelService {
         carModel.setName(updateCarModelCommand.name().trim());
         carModel.setSegment(updateCarModelCommand.segment());
 
+        carModelRepository.flush();
         return CarModelDto.fromEntity(carModel);
     }
 }
