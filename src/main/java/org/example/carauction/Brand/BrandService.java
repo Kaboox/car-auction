@@ -8,10 +8,11 @@ import org.example.carauction.Brand.Model.CreateBrandCommand;
 import org.example.carauction.Brand.Model.UpdateBrandCommand;
 import org.example.carauction.common.exception.AuctionException;
 import org.example.carauction.common.exception.ResourceAlreadyExistsException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -19,11 +20,8 @@ public class BrandService {
     private final BrandRepository brandRepository;
 
     @Transactional(readOnly = true)
-    public List<BrandSummaryDto> getAll() {
-        return brandRepository.findAll()
-                .stream()
-                .map(BrandSummaryDto::fromEntity)
-                .toList();
+    public Page<BrandSummaryDto> getAll(Pageable pageable) {
+        return brandRepository.findAllBy(pageable);
     }
 
     @Transactional(readOnly = true)
@@ -52,8 +50,9 @@ public class BrandService {
         if (updateBrandCommand == null) {
             throw new IllegalArgumentException("Cannot pass null brand");
         }
-        Brand brandInDb = brandRepository.findById(id)
-                .orElseThrow(() -> new AuctionException("Cannot find brand id: " + id + " in db"));
+        if (!brandRepository.existsById(id)) {
+            throw new AuctionException("Cannot find brand: " + id + " in db");
+        }
 
         Brand brandToSave = Brand.builder()
                 .id(id)
@@ -62,7 +61,7 @@ public class BrandService {
                 .version(updateBrandCommand.version())
                 .build();
 
-        return BrandSummaryDto.fromEntity(brandRepository.save(brandToSave));
+        return BrandSummaryDto.fromEntity(brandRepository.saveAndFlush(brandToSave));
 
     }
 }
