@@ -7,9 +7,12 @@ import org.example.carauction.CarOffer.Model.CreateCarOfferCommand;
 import org.example.carauction.CarOffer.Model.UpdateCarOfferCommand;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,7 +31,7 @@ public class CarOfferController {
     private final CarOfferService carOfferService;
 
     @GetMapping
-    public ResponseEntity<PagedModel<CarOfferDto>> getAll(Pageable pageable) {
+    public ResponseEntity<PagedModel<CarOfferDto>> getAll(@PageableDefault(sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         Page<CarOfferDto> carOfferDtoPage = carOfferService.getAll(pageable);
         return new ResponseEntity<>(new PagedModel<>(carOfferDtoPage), HttpStatus.OK);
     }
@@ -44,8 +47,14 @@ public class CarOfferController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CarOfferDto> update(Long id, @RequestBody @Valid UpdateCarOfferCommand command) {
+    public ResponseEntity<CarOfferDto> update(@PathVariable Long id, @RequestBody @Valid UpdateCarOfferCommand command) {
         return new ResponseEntity<>(carOfferService.update(id, command), HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        carOfferService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

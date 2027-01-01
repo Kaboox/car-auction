@@ -7,6 +7,7 @@ import org.example.carauction.CarOffer.Model.CarOffer;
 import org.example.carauction.CarOffer.Model.CarOfferDto;
 import org.example.carauction.CarOffer.Model.CreateCarOfferCommand;
 import org.example.carauction.CarOffer.Model.UpdateCarOfferCommand;
+import org.example.carauction.common.exception.ResourceAlreadyExistsException;
 import org.example.carauction.common.exception.ResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,20 +27,21 @@ public class CarOfferService {
 
     @Transactional(readOnly = true)
     public Page<CarOfferDto> getAll(Pageable pageable) {
-        return carOfferRepository.findAll(pageable)
-                .map(CarOfferDto::fromEntity);
+        return carOfferRepository.findAllAsDto(pageable);
     }
 
     @Transactional(readOnly = true)
     public CarOfferDto get(Long id) {
-        return carOfferRepository.findById(id)
-                .map(CarOfferDto::fromEntity)
-                .orElseThrow(() -> new ResourceNotFoundException("Car offer with id: " + id + " not found in db"));
+        return carOfferRepository.findByIdAsDto(id);
     }
 
     @Transactional
     public CarOfferDto create(CreateCarOfferCommand command) {
         validateProductionYear(command.productionYear());
+        String normalizedVin = command.vin().trim();
+        if (carOfferRepository.existsByVinIgnoreCase(normalizedVin)) {
+            throw new ResourceAlreadyExistsException("Offer with vin: " + normalizedVin + " already created");
+        }
         CarModel carModel = carModelRepository.findById(command.carModelId())
                 .orElseThrow(() -> new ResourceNotFoundException("Car model with id " + command.carModelId() + " not found"));
 
@@ -69,6 +71,14 @@ public class CarOfferService {
 
         carOfferRepository.flush();
         return CarOfferDto.fromEntity(carOffer);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        if (!carOfferRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Car offer with id: " + id + " not found");
+        }
+        carOfferRepository.deleteById(id);
     }
 
     private void validateProductionYear(int productionYear) {
