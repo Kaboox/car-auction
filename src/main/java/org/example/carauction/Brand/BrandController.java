@@ -6,6 +6,7 @@ import org.example.carauction.Brand.Model.BrandDto;
 import org.example.carauction.Brand.Model.BrandSummaryDto;
 import org.example.carauction.Brand.Model.CreateBrandCommand;
 import org.example.carauction.Brand.Model.UpdateBrandCommand;
+import org.example.carauction.CarModel.Model.CarModelDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -20,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 
 @RestController
 @RequiredArgsConstructor
@@ -29,7 +32,7 @@ public class BrandController {
     private final BrandService brandService;
 
     @GetMapping
-    public ResponseEntity<PagedModel<BrandSummaryDto>> getBrands(@PageableDefault(size = 20) Pageable pageable) {
+    public ResponseEntity<PagedModel<BrandSummaryDto>> getBrandsSummaries(@PageableDefault(size = 20) Pageable pageable) {
         Page<BrandSummaryDto> brandSummaryDtos = brandService.getAll(pageable);
         return new ResponseEntity<>(new PagedModel<>(brandSummaryDtos), HttpStatus.OK);
     }
@@ -37,6 +40,12 @@ public class BrandController {
     @GetMapping("/{id}")
     public ResponseEntity<BrandDto> getBrand(@PathVariable long id) {
         return new ResponseEntity<>(brandService.getBrand(id), HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}/car-models")
+    public ResponseEntity<PagedModel<CarModelDto>> getCarModels(@PathVariable Long id, @PageableDefault(size = 10) Pageable pageable) {
+        Page<CarModelDto> carModelDtoPage = brandService.getCarModels(id, pageable);
+        return new ResponseEntity<>(new PagedModel<>(carModelDtoPage), HttpStatus.OK);
     }
 
     @PostMapping

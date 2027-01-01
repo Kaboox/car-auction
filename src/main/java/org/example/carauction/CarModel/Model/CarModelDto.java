@@ -8,7 +8,8 @@ public record CarModelDto(
         Long id,
         String name,
         Segment segment,
-        Long brandId
+        Long brandId,
+        Long version
 ) {
     public static CarModelDto fromEntity(CarModel carModel) {
         return CarModelDto.builder()
@@ -16,6 +17,7 @@ public record CarModelDto(
                 .name(carModel.getName())
                 .segment(carModel.getSegment())
                 .brandId(carModel.getBrand().getId())
+                .version(carModel.getVersion())
                 .build();
     }
 }
