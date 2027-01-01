@@ -21,8 +21,7 @@ public class BrandService {
 
     @Transactional(readOnly = true)
     public Page<BrandSummaryDto> getAll(Pageable pageable) {
-        return brandRepository.findAll(pageable)
-                .map(BrandSummaryDto::fromEntity);
+        return brandRepository.findAllBy(pageable);
     }
 
     @Transactional(readOnly = true)
