@@ -76,7 +76,8 @@ Kompozycja osadzona w encji `CarOffer` (`@Embedded`), grupująca parametry ukła
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/v1/brands` | Dodanie nowej marki | `201`, `400`, `409` |
 | `POST` | `/api/v1/models` | Dodanie modelu do marki | `201`, `404`, `409` |
-| `GET` | `/api/v1/brands` | Pobranie listy marek wraz z ich modelami | `200` |
+| `GET` | `/api/v1/brands` | Pobranie listy marek z ogólnymi informacjami | `200` |
+| `GET` | `/api/v1/brands/id` | Pobranie wybranej marki wraz z listą modeli | `200` |
 | `POST` | `/api/v1/offers` | Wystawienie nowego ogłoszenia | `201`, `400`, `404`, `409` |
 | `GET` | `/api/v1/offers/{id}` | Szczegóły pojedynczego ogłoszenia | `200`, `404` |
 | `GET` | `/api/v1/offers` | **Główna wyszukiwarka** (Specification + Pageable) | `200`, `400` |
