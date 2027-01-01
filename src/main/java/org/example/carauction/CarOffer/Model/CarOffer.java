@@ -5,11 +5,13 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -39,7 +41,7 @@ public class CarOffer {
     @Column(name = "title")
     private String title;
 
-    @Column(name = "vin")
+    @Column(name = "vin", unique = true)
     private String vin;
 
     @Column(name = "production_year")
@@ -66,6 +68,9 @@ public class CarOffer {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CarModel carModel;
+
+    @Version
+    private Long version;
 }
