@@ -15,8 +15,8 @@
             <column name="segment" type="varchar(50)">
                 <constraints nullable="false"/>
             </column>
-            <column name="brand_id" type="varchar(50)">
-                <constraints foreignKeyName="fk_carmodel_kid" references="brand(id)" nullable="false"/>
+            <column name="brand_id" type="bigint">
+                <constraints foreignKeyName="fk_carmodel_brand" references="brand(id)" nullable="false"/>
             </column>
             <column name="version" type="bigint" defaultValueNumeric="0">
                 <constraints nullable="false"/>

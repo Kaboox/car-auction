@@ -5,39 +5,49 @@
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
 
     <changeSet id="3" author="kcream">
-        <createTable tableName="car_offer ">
+        <createTable tableName="car_offer">
             <column name="id" type="bigint" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="title" type="varchar(50)">
+            <column name="title" type="varchar(120)">
                 <constraints nullable="false"/>
             </column>
             <column name="vin" type="varchar(20)">
                 <constraints nullable="false"/>
             </column>
-            <column name="productionYear" type="int">
+            <column name="production_year" type="int">
                 <constraints nullable="false"/>
             </column>
             <column name="mileage" type="int" defaultValueNumeric="0">
                 <constraints nullable="false"/>
             </column>
-            <column name="price" type="int" defaultValueNumeric="0">
+            <column name="price" type="decimal(19, 2)" defaultValueNumeric="0">
                 <constraints nullable="false"/>
             </column>
-            <column name="engine" type="" defaultValueNumeric="0">
+            <!--        Engine       -->
+            <column name="capacity" type="int">
                 <constraints nullable="false"/>
             </column>
-            <column name="accidentFree" type="bool" defaultValueNumeric="0">
+            <column name="fuel_type" type="varchar(30)">
                 <constraints nullable="false"/>
             </column>
-            <column name="status" type="int" defaultValueNumeric="0">
+            <column name="horse_power" type="int">
                 <constraints nullable="false"/>
             </column>
-            <column name="createdAt" type="int" defaultValueNumeric="0">
+            <column name="transmission" type="varchar(30)">
                 <constraints nullable="false"/>
             </column>
-            <column name="carModel" type="int" defaultValueNumeric="0">
+            <column name="accident_free" type="bool">
                 <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="car_model_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_car_offer_car_model" references="car_model(id)"/>
             </column>
             <column name="version" type="bigint" defaultValueNumeric="0">
                 <constraints nullable="false"/>
