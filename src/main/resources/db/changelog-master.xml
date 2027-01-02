@@ -1,0 +1,11 @@
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+
+    <include file="changelog/001-brand-table-creation.xml" relativeToChangelogFile="true"/>
+    <include file="changelog/002-carmodel-table-creation.xml" relativeToChangelogFile="true"/>
+
+
+</databaseChangeLog>
